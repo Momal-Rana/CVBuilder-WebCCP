@@ -1,0 +1,70 @@
+﻿@model CVBuilder_WebOEL.Models.ResumeData
+
+@{
+    ViewData["Title"] = "Enter Your Details";
+}
+
+<div class="d-flex justify-content-between align-items-center">
+    <div>
+        <h2>Step 2: Fill in Your Resume Details</h2>
+        <p class="lead">Your detected style: <span class="badge bg-primary">@Model.PersonalityType</span></p>
+    </div>
+    <div>
+        <!-- This is the new Dummy Data button -->
+        <a asp-action="Create" asp-route-useDummyData="true" class="btn btn-secondary">Fill with Dummy Data</a>
+    </div>
+</div>
+<hr />
+
+
+<form asp-action="Create" method="post">
+    @* This hidden field is very important! It carries the personality type. *@
+    <input type="hidden" asp-for="PersonalityType" />
+
+    <div class="row">
+        <div class="col-md-8">
+            <h4>Personal Information</h4>
+            <div class="form-group mb-3">
+                <label asp-for="FullName" class="control-label"></label>
+                <input asp-for="FullName" class="form-control" placeholder="e.g., Momal Rana" />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="e.g., you@example.com" />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PhoneNumber" class="control-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" placeholder="e.g., (123) 456-7890" />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="LinkedInProfile" class="control-label">LinkedIn Profile URL</label>
+                <input asp-for="LinkedInProfile" class="form-control" placeholder="e.g., https://linkedin.com/in/yourname" />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="ProfessionalSummary" class="control-label">Professional Summary</label>
+                <textarea asp-for="ProfessionalSummary" class="form-control" rows="4" placeholder="A brief summary of your career and goals."></textarea>
+            </div>
+            <hr />
+            <h4>Work Experience</h4>
+            <div class="form-group mb-3">
+                <label asp-for="WorkExperience" class="control-label"></label>
+                <textarea asp-for="WorkExperience" class="form-control" rows="8" placeholder="Describe your work experience."></textarea>
+            </div>
+            <hr />
+            <h4>Education</h4>
+            <div class="form-group mb-3">
+                <label asp-for="Education" class="control-label"></label>
+                <textarea asp-for="Education" class="form-control" rows="4" placeholder="Describe your education."></textarea>
+            </div>
+            <hr />
+            <h4>Skills</h4>
+            <div class="form-group mb-3">
+                <label asp-for="Skills" class="control-label"></label>
+                <textarea asp-for="Skills" class="form-control" rows="4" placeholder="List your key skills."></textarea>
+            </div>
+            <div class="form-group mt-4">
+                <input type="submit" value="Generate My Resume" class="btn btn-primary btn-lg" />
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36202.13 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CVBuilder-WebOEL", "CVBuilder-WebOEL\CVBuilder-WebOEL.csproj", "{0E4CB0B1-C8D2-47EF-BA48-968FEF5E6041}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0E4CB0B1-C8D2-47EF-BA48-968FEF5E6041}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E4CB0B1-C8D2-47EF-BA48-968FEF5E6041}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E4CB0B1-C8D2-47EF-BA48-968FEF5E6041}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E4CB0B1-C8D2-47EF-BA48-968FEF5E6041}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {69270699-74B8-4CD6-B51F-DE6F448A9BAE}
+	EndGlobalSection
+EndGlobal

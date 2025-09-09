@@ -1,0 +1,92 @@
+﻿@model CVBuilder_WebOEL.Models.ResumeData
+
+@{
+    ViewData["Title"] = $"Resume for {Model.FullName}";
+    var personality = Model.PersonalityType ?? "Default";
+}
+
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="text-center mb-4">
+            <h2>Your <span class="text-primary fw-bold">@personality</span> Resume is Ready!</h2>
+            <p>Below is the generated preview. The styles are optimized for the PDF download.</p>
+            <button id="download-pdf-btn" class="btn btn-success btn-lg">Download as PDF</button>
+        </div>
+
+        <div id="resume-to-download">
+            @if (personality == "Professional")
+            {
+                <div class="resume-container professional-template">
+                    <aside class="resume-sidebar">
+                        <h1 class="resume-name">@Model.FullName</h1>
+                        <section class="sidebar-section"><h2>Contact</h2><p>@Model.Email<br />@Model.PhoneNumber<br />@Model.LinkedInProfile</p></section>
+                        <section class="sidebar-section"><h2>Skills</h2><div class="resume-content">@Model.Skills</div></section>
+                    </aside>
+                    <main class="resume-main">
+                        <section class="main-section"><h2>Professional Summary</h2><div class="resume-content">@Model.ProfessionalSummary</div></section>
+                        <section class="main-section"><h2>Work Experience</h2><div class="resume-content">@Model.WorkExperience</div></section>
+                        <section class="main-section"><h2>Education</h2><div class="resume-content">@Model.Education</div></section>
+                    </main>
+                </div>
+            }
+            else if (personality == "Creative")
+            {
+                <div class="resume-container creative-template">
+                    <header class="creative-header"><h1 class="resume-name">@Model.FullName</h1><p class="professional-summary-creative">@Model.ProfessionalSummary</p></header>
+                    <main class="creative-main">
+                        <div class="creative-left-col"><h2>Contact</h2><p>@Model.Email<br />@Model.PhoneNumber<br />@Model.LinkedInProfile</p><br /><h2>Skills</h2><div class="resume-content">@Model.Skills</div></div>
+                        <div class="creative-right-col"><h2>Work Experience</h2><div class="resume-content">@Model.WorkExperience</div><h2>Education</h2><div class="resume-content">@Model.Education</div></div>
+                    </main>
+                </div>
+            }
+            else if (personality == "Modernist")
+            {
+                <div class="resume-container modernist-template">
+                    <header class="modernist-header"><h1 class="resume-name">@Model.FullName</h1><div class="contact-info-modern"><span>@Model.Email</span><span>@Model.PhoneNumber</span><span>@Model.LinkedInProfile</span></div></header>
+                    <main class="modernist-main">
+                        <section class="modernist-section"><h2>// Professional Summary</h2><div class="resume-content">@Model.ProfessionalSummary</div></section>
+                        <section class="modernist-section"><h2>// Work Experience</h2><div class="resume-content">@Model.WorkExperience</div></section>
+                        <section class="modernist-section"><h2>// Education</h2><div class="resume-content">@Model.Education</div></section>
+                        <section class="modernist-section"><h2>// Skills</h2><div class="resume-content">@Model.Skills</div></section>
+                    </main>
+                </div>
+            }
+            else if (personality == "Elegant")
+            {
+                <div class="resume-container elegant-template">
+                    <header class="elegant-header"><h1 class="resume-name">@Model.FullName</h1><p class="contact-info-elegant">@Model.Email  •  @Model.PhoneNumber  •  @Model.LinkedInProfile</p></header>
+                    <main class="elegant-main">
+                        <section><h2>Summary</h2><div class="resume-content">@Model.ProfessionalSummary</div></section>
+                        <section><h2>Experience</h2><div class="resume-content">@Model.WorkExperience</div></section>
+                        <section><h2>Education</h2><div class="resume-content">@Model.Education</div></section>
+                        <section><h2>Skills</h2><div class="resume-content">@Model.Skills</div></section>
+                    </main>
+                </div>
+            }
+            else if (personality == "Impactful")
+            {
+                <div class="resume-container impactful-template">
+                    <header class="impactful-header"><h1 class="resume-name">@Model.FullName</h1><div class="contact-info-impactful"><span>@Model.Email</span><span>@Model.PhoneNumber</span><span>@Model.LinkedInProfile</span></div></header>
+                    <main class="impactful-main">
+                        <section><h2>Professional Summary</h2><div class="resume-content">@Model.ProfessionalSummary</div></section>
+                        <section><h2>Work Experience</h2><div class="resume-content">@Model.WorkExperience</div></section>
+                        <section><h2>Education</h2><div class="resume-content">@Model.Education</div></section>
+                        <section><h2>Skills</h2><div class="resume-content">@Model.Skills</div></section>
+                    </main>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        document.getElementById("download-pdf-btn").addEventListener("click", function() {
+            const resumeElement = document.getElementById("resume-to-download");
+            const resumeName = 'Resume_@(Model.FullName?.Replace(" ", "_"))';
+            const opt = { margin: 0, filename: `${resumeName}_@(personality).pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } };
+            html2pdf().from(resumeElement).set(opt).save();
+        });
+    </script>
+}
